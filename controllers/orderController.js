@@ -19,6 +19,16 @@ exports.createOrder = async (req, res) => {
     });
 
     await newOrder.save();
+    try {
+      await transporter.sendMail(mailOptions);
+    } catch (err) {
+      console.error("Email failed:", err);
+    }
+
+    res.status(201).json({
+      message: "Order created successfully",
+      order: newOrder,
+    });
 
     // 2. Send confirmation email
     const mailOptions = {

@@ -1,10 +1,18 @@
+// routes/authRoutes.js
 const express = require("express");
-const router = express.Router();
-const authController = require("../controllers/authController");
-const { loginLimiter } = require("../middlewares/rateLimiter");
+const {
+  userSignup,
+  userLogin,
+  adminLogin,
+} = require("../controllers/authController");
 
-// Auth routes
-router.post("/register", authController.register);
-router.post("/login", loginLimiter, authController.login); // 👈 limiter applied here
+const router = express.Router();
+
+// User auth
+router.post("/user/signup", userSignup);
+router.post("/user/login", userLogin);
+
+// Admin auth
+router.post("/admin/login", adminLogin);
 
 module.exports = router;
